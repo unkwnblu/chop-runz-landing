@@ -16,10 +16,10 @@ export function FoodStrip() {
           {[...half, ...half].map((food, i) => (
             <span
               key={i}
-              className="flex items-center whitespace-nowrap text-3xl font-extrabold tracking-[-0.04em] lg:text-5xl"
+              className="flex items-center whitespace-nowrap text-2xl font-extrabold tracking-[-0.03em] lg:text-4xl"
             >
               {food}
-              <span className="mx-5 block size-3 rotate-45 bg-plantain lg:mx-8 lg:size-4" />
+              <span className="mx-5 block size-2.5 rounded-full bg-plantain lg:mx-8 lg:size-3" />
             </span>
           ))}
         </div>

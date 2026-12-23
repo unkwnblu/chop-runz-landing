@@ -1,256 +1,131 @@
-/* Original flat illustrations. All decorative, so hidden from screen readers. */
+import bag from "@/assets/brand/illustration-bag.svg";
+import phone from "@/assets/brand/illustration-phone.svg";
+import pin from "@/assets/brand/illustration-pin.svg";
 
-const C = {
-  pepper: "var(--pepper)",
-  deep: "var(--pepper-deep)",
-  plantain: "var(--plantain)",
-  amber: "var(--plantain-deep)",
-  cream: "var(--cream)",
-  charcoal: "var(--charcoal)",
-  skin: "#7a4528",
-  skinDeep: "#5f331c",
-  leaf: "var(--success)",
+/*
+ * Flat, solid shapes in brand colours. Objects get one straight chop with the top sliding
+ * forward; people never do. All decorative, so hidden from screen readers.
+ */
+
+/*
+ * The supplied artwork has three colourings (light, yellow and dark backgrounds).
+ * These variables switch between them; the light one is the default.
+ */
+const KIT = "var(--rider-kit, var(--plantain))";
+const INK = "var(--rider-ink, var(--charcoal))";
+const SHIRT = "var(--rider-shirt, var(--charcoal))";
+
+type Background = "light" | "yellow" | "dark";
+const COLOURING: Record<Background, React.CSSProperties> = {
+  light: {},
+  yellow: { "--rider-kit": "var(--white)" } as React.CSSProperties,
+  dark: { "--rider-ink": "#4a3b34", "--rider-shirt": "var(--cream)" } as React.CSSProperties,
 };
 
-/** Drawn once in the hero; the small route rider reuses it through <use href="#rider-art">. */
+const RIDER_BOX = "36 4 436 364";
+
+/** Supplied rider, drawn once in the hero; the others reuse it through <use href="#rider-art">. */
 function RiderArt() {
   return (
     <g id="rider-art">
-      {/* rear wheel */}
-      <circle cx="166" cy="396" r="60" fill={C.charcoal} />
-      <circle cx="166" cy="396" r="30" fill={C.cream} />
-      <circle cx="166" cy="396" r="11" fill={C.charcoal} />
-      {/* fork and front wheel */}
-      <path d="M462 214 520 396" stroke={C.charcoal} strokeWidth="16" />
-      <circle cx="520" cy="396" r="60" fill={C.charcoal} />
-      <circle cx="520" cy="396" r="30" fill={C.cream} />
-      <circle cx="520" cy="396" r="11" fill={C.charcoal} />
-      <path d="M442 396a78 78 0 0 1 150-31l-26 9a52 52 0 0 0-98 22Z" fill={C.deep} />
-      {/* food box */}
-      <path d="M28 262h190v16H28z" fill={C.charcoal} />
-      <path d="M34 92h166v170H34z" fill={C.charcoal} />
-      <path d="M26 74h182v30H26z" fill={C.pepper} />
-      <g className="box-text">
-      <text
-        x="117"
-        y="170"
-        textAnchor="middle"
-        fontWeight="800"
-        fontSize="50"
-        letterSpacing="-2.500"
-        fill={C.plantain}
-      >
-        Chop
-      </text>
-      <text
-        x="117"
-        y="218"
-        textAnchor="middle"
-        fontWeight="800"
-        fontSize="50"
-        letterSpacing="-2.500"
-        fill={C.plantain}
-      >
-        Runz
-      </text>
+      <path d="M178.00 318.00C178.00 344.51 156.51 366.00 130.00 366.00C103.49 366.00 82.00 344.51 82.00 318.00C82.00 291.49 103.49 270.00 130.00 270.00C156.51 270.00 178.00 291.49 178.00 318.00Z" fill={INK}/>
+      <path d="M150.00 318.00C150.00 329.05 141.05 338.00 130.00 338.00C118.95 338.00 110.00 329.05 110.00 318.00C110.00 306.95 118.95 298.00 130.00 298.00C141.05 298.00 150.00 306.95 150.00 318.00Z" fill={KIT}/>
+      <path d="M468.00 318.00C468.00 344.51 446.51 366.00 420.00 366.00C393.49 366.00 372.00 344.51 372.00 318.00C372.00 291.49 393.49 270.00 420.00 270.00C446.51 270.00 468.00 291.49 468.00 318.00Z" fill={INK}/>
+      <path d="M440.00 318.00C440.00 329.05 431.05 338.00 420.00 338.00C408.95 338.00 400.00 329.05 400.00 318.00C400.00 306.95 408.95 298.00 420.00 298.00C431.05 298.00 440.00 306.95 440.00 318.00Z" fill={KIT}/>
+      <path d="M420 318 L376 178" stroke={INK} strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+      <path d="M74 262 C80 222 118 206 160 206 L262 206 C276 206 280 214 280 226 L280 288 L356 288 L372 196 L402 190 L394 300 C392 314 384 320 370 320 L196 320 C190 280 160 262 130 262 C110 262 96 268 84 280 Z" fill="var(--pepper)"/>
+      <path d="M160.00 190.00L256.00 190.00C261.52 190.00 266.00 194.48 266.00 200.00L266.00 200.00C266.00 205.52 261.52 210.00 256.00 210.00L160.00 210.00C154.48 210.00 150.00 205.52 150.00 200.00L150.00 200.00C150.00 194.48 154.48 190.00 160.00 190.00Z" fill={INK}/>
+      <path d="M52.00 84.00L150.00 84.00C156.63 84.00 162.00 89.37 162.00 96.00L162.00 184.00C162.00 190.63 156.63 196.00 150.00 196.00L52.00 196.00C45.37 196.00 40.00 190.63 40.00 184.00L40.00 96.00C40.00 89.37 45.37 84.00 52.00 84.00Z" fill={KIT}/>
+      <path d="M48.00 84.00L154.00 84.00C158.42 84.00 162.00 87.58 162.00 92.00L162.00 96.00C162.00 100.42 158.42 104.00 154.00 104.00L48.00 104.00C43.58 104.00 40.00 100.42 40.00 96.00L40.00 92.00C40.00 87.58 43.58 84.00 48.00 84.00Z" fill={INK}/>
+      <g className="box-mark">
+        <path d="M93.12 147.40L77.12 147.40C80.54 132.13 95.25 120.00 110.73 120.00C118.37 120.00 124.83 122.96 129.18 127.79L116.32 139.46C114.36 137.28 111.46 135.95 108.02 135.95C101.35 135.95 95.00 140.95 93.12 147.40Z" fill="var(--pepper)"/>
+        <path d="M128.11 150.60C124.68 165.87 109.97 178.00 94.49 178.00C79.01 178.00 68.42 165.87 70.19 150.60L128.11 150.60Z" fill="var(--pepper)"/>
       </g>
-      {/* scooter body */}
-      <path
-        d="M70 330c0-30 24-50 56-50h200v92h92c22-40 24-96 14-158l38-12 26 116c8 42-14 90-52 90H252a86 86 0 0 0-172-8c-8-14-10-40-10-70Z"
-        fill={C.pepper}
-      />
-      <path d="M252 408h192c20 0 36-14 44-36H326v-24l-78 24c4 11 5 23 4 36Z" fill={C.deep} />
-      <path d="M96 306h54v14H96z" fill={C.plantain} />
-      <path d="M214 258h124v24H206z" fill={C.charcoal} />
-      {/* far arm */}
-      <path d="M322 156 372 212 436 190" stroke="#d9c6b6" strokeWidth="30" fill="none" />
-      {/* leg and shoe */}
-      <path d="M262 244h112l4 106" stroke={C.charcoal} strokeWidth="50" strokeLinejoin="round" fill="none" />
-      <path d="M352 346h50l38 18v12h-88z" fill={C.cream} />
-      {/* torso */}
-      <path d="M212 262c-6-78 14-150 74-164 44-8 66 20 60 58l-34 106Z" fill={C.cream} />
-      <path d="m226 170 106 34-6 20-104-34Z" fill={C.plantain} />
-      {/* neck and head */}
-      <path d="M296 108 312 66h34l-6 44c-14 12-32 12-44-2Z" fill={C.skinDeep} />
-      <path d="M306 44h70v20l9 14-9 3v9c0 12-8 18-20 18h-14c-22 0-36-18-36-40Z" fill={C.skin} />
-      <path d="M354 90c6 5 12 5 18 1" stroke="#33170b" strokeWidth="4" fill="none" />
-      <circle cx="361" cy="62" r="4.500" fill={C.charcoal} />
-      {/* helmet */}
-      <path d="M288 50c0-32 22-52 50-52 30 0 50 20 50 48v4h-46l-10 36c-26 2-44-14-44-36Z" fill={C.pepper} />
-      <path d="M342 46h58v11h-61z" fill={C.charcoal} />
-      <path d="M306 8c10-8 22-10 34-10l-24 88c-6-2-10-4-14-8Z" fill={C.cream} />
-      {/* near arm, hand, handlebar */}
-      <path d="M302 144 346 220 428 196" stroke={C.cream} strokeWidth="38" strokeLinejoin="round" fill="none" />
-      <path d="M302 144 346 220 428 196" stroke="#e8d8ca" strokeWidth="4" transform="translate(2 21)" fill="none" />
-      <path d="M414 190h46l10 26" stroke={C.charcoal} strokeWidth="13" fill="none" />
-      <circle cx="432" cy="192" r="17" fill={C.skin} />
-      {/* headlight */}
-      <path d="M462 212h28v32h-22z" fill={C.plantain} />
+      <path d="M216 186 L300 206 L312 296" stroke={INK} strokeWidth="40" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+      <path d="M300.00 290.00L342.00 290.00C347.52 290.00 352.00 294.48 352.00 300.00L352.00 300.00C352.00 305.52 347.52 310.00 342.00 310.00L300.00 310.00C294.48 310.00 290.00 305.52 290.00 300.00L290.00 300.00C290.00 294.48 294.48 290.00 300.00 290.00Z" fill={KIT}/>
+      <path d="M178 192 C176 142 190 104 226 96 C262 90 276 116 274 148 L262 198 L186 198 Z" fill={SHIRT}/>
+      <path d="M240 122 L292 166 L362 160" stroke={SHIRT} strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+      <path d="M381.00 159.00C381.00 166.18 375.18 172.00 368.00 172.00C360.82 172.00 355.00 166.18 355.00 159.00C355.00 151.82 360.82 146.00 368.00 146.00C375.18 146.00 381.00 151.82 381.00 159.00Z" fill="#7A4A2E"/>
+      <path d="M362 176 L384 148" stroke={INK} strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+      <path d="M242.00 72.00L250.00 72.00C255.52 72.00 260.00 76.48 260.00 82.00L260.00 96.00C260.00 101.52 255.52 106.00 250.00 106.00L242.00 106.00C236.48 106.00 232.00 101.52 232.00 96.00L232.00 82.00C232.00 76.48 236.48 72.00 242.00 72.00Z" fill="#7A4A2E"/>
+      <path d="M286.00 56.00C286.00 73.67 271.67 88.00 254.00 88.00C236.33 88.00 222.00 73.67 222.00 56.00C222.00 38.33 236.33 24.00 254.00 24.00C271.67 24.00 286.00 38.33 286.00 56.00Z" fill="#7A4A2E"/>
+      <path d="M214 58 C212 24 236 8 262 10 C288 12 300 32 298 50 L262 50 C252 50 250 60 250 72 L228 80 C218 76 214 68 214 58 Z" fill="var(--pepper)"/>
+      <path d="M267.00 40.00L297.00 40.00C299.76 40.00 302.00 42.24 302.00 45.00L302.00 45.00C302.00 47.76 299.76 50.00 297.00 50.00L267.00 50.00C264.24 50.00 262.00 47.76 262.00 45.00L262.00 45.00C262.00 42.24 264.24 40.00 267.00 40.00Z" fill={INK}/>
     </g>
   );
 }
 
 export function HeroRider({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 -14 620 472" className={className} aria-hidden>
+    <svg viewBox={RIDER_BOX} className={className} style={COLOURING.yellow} aria-hidden>
       <RiderArt />
     </svg>
   );
 }
 
-export function MiniRider() {
+export function Rider({ on = "light", className = "size-full" }: { on?: Background; className?: string }) {
   return (
-    <svg viewBox="0 -14 620 472" className="size-full overflow-visible" aria-hidden>
+    <svg viewBox={RIDER_BOX} className={className} style={COLOURING[on]} aria-hidden>
       <use href="#rider-art" />
     </svg>
   );
 }
 
-/** Blocky street behind the hero rider. */
-export function Street({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" className={className} aria-hidden>
-      <g fill={C.amber}>
-        <path d="M0 210h120v210H0zM136 120h130v300H136zM282 250h110v170H282zM560 160h110v260H560zM686 60h114v360H686z" />
-        {/* palm */}
-        <path d="M462 190h18l8 230h-34z" />
-        <path d="M471 196c-30-34-66-34-88-10 34-8 58 0 88 10Zm0 0c30-34 66-34 88-10-34-8-58 0-88 10Zm0 0c-14-40-42-60-72-52 34 10 50 26 72 52Zm0 0c14-40 42-60 72-52-34 10-50 26-72 52Z" />
-      </g>
-      <g fill={C.plantain}>
-        <path d="M160 150h24v34h-24zm50 0h24v34h-24zm-50 60h24v34h-24zm50 0h24v34h-24zM584 190h22v30h-22zm42 0h22v30h-22zm-42 54h22v30h-22zm42 0h22v30h-22zM712 96h24v34h-24zm42 0h24v34h-24zm-42 60h24v34h-24zm42 0h24v34h-24zM24 240h22v30H24zm46 0h22v30H70z" />
-      </g>
-    </svg>
-  );
-}
-
-/** Stop 1: a plate of jollof, plantain and suya, seen from above. */
-export function PlateScene({ className = "" }: { className?: string }) {
-  const grains = [
-    [150, 118], [176, 104], [204, 112], [138, 146], [168, 138], [198, 146], [224, 134],
-    [146, 172], [178, 170], [208, 176], [160, 198], [190, 202], [232, 164], [216, 204],
-  ];
+/** Stop 1: pick your food in the app. */
+export function PhoneScene({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 320" className={className} aria-hidden>
-      <path d="M0 0h400v320H0z" fill={C.pepper} />
-      <path d="M0 0h400v24H0zM0 296h400v24H0z" fill={C.plantain} />
-      <circle cx="200" cy="160" r="126" fill={C.charcoal} />
-      <circle cx="200" cy="160" r="104" fill={C.cream} />
-      {/* jollof */}
-      <path d="M116 150c0-44 38-70 78-66 36 2 60 30 58 68-2 42-32 74-72 72-38-2-64-34-64-74Z" fill="#e2571c" />
-      {grains.map(([x, y], i) => (
-        <rect
-          key={i}
-          x={x}
-          y={y}
-          width="15"
-          height="6"
-          rx="3"
-          fill={i % 3 ? "#f58a3c" : C.plantain}
-          transform={`rotate(${(i * 47) % 180} ${x + 7} ${y + 3})`}
-        />
-      ))}
-      <path d="M170 92c14-10 28-4 30 8-14 6-26 4-30-8ZM132 190c-4-14 6-24 18-22 2 14-6 24-18 22Z" fill={C.leaf} />
-      {/* fried plantain */}
-      {[
-        [246, 100, 28],
-        [272, 134, 52],
-        [276, 176, 84],
-      ].map(([x, y, r]) => (
-        <g key={y} transform={`rotate(${r} ${x} ${y})`}>
-          <ellipse cx={x} cy={y} rx="27" ry="17" fill={C.amber} />
-          <ellipse cx={x} cy={y} rx="20" ry="11" fill={C.plantain} />
-          <path d={`M${x - 10} ${y}h20`} stroke={C.amber} strokeWidth="3" />
-        </g>
-      ))}
-      {/* suya sticks */}
-      {[0, 34].map((dy) => (
-        <g key={dy} transform={`translate(${dy * 0.35} ${dy}) rotate(-24 230 220)`}>
-          <path d="M130 220h250" stroke="#d9a066" strokeWidth="6" />
-          <path d="M150 207h40v26h-40zM196 205h36v30h-36zM238 208h40v25h-40z" fill="#6b2e17" />
-          <path d="M156 212h12v6h-12zM204 222h12v6h-12zM250 213h14v6h-14z" fill="#a4501f" />
-        </g>
-      ))}
+      <path d="M0 0h400v320H0z" fill="var(--plantain)" />
+      <image href={phone.src} x="50" y="10" width="300" height="300" />
     </svg>
   );
 }
 
-/** Stop 2: a street map with a live marker. */
+/** Stop 2: a street map with the rider heading for the pin. */
 export function MapScene({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 320" className={className} aria-hidden>
-      <path d="M0 0h400v320H0z" fill={C.charcoal} />
-      <g fill="#382c26">
-        <path d="M0 0h86v70H0zM106 0h120v70H106zM246 0h154v70H246zM0 90h86v104H0zM106 90h52v104h-52zM178 90h48v104h-48zM246 90h70v104h-70zM336 90h64v104h-64zM0 214h158v106H0zM178 214h138v106H178zM336 214h64v106h-64z" />
-      </g>
-      <path d="M246 90h70v104h-70z" fill="#1f5a38" />
-      <path d="M96 320V204h72V80h158v46" stroke={C.plantain} strokeWidth="12" fill="none" />
-      <path d="M326 126v78h30" stroke={C.cream} strokeWidth="6" strokeDasharray="10 10" fill="none" />
-      <circle cx="96" cy="296" r="14" fill={C.cream} />
-      <circle cx="96" cy="296" r="6" fill={C.charcoal} />
-      {/* rider marker */}
-      <path d="M286 62h80v80h-80z" fill={C.plantain} />
-      <svg x="294" y="72" width="66" height="58" viewBox="0 -14 620 472">
+      <path d="M0 0h400v320H0z" fill="var(--white)" />
+      <path
+        d="M0 0h76v76H0zM104 0h166v76H104zM298 0h102v76H298zM0 104h76v108H0zM104 104h166v108H104zM298 104h102v108H298zM0 240h76v80H0zM104 240h166v80H104zM298 240h102v80H298z"
+        fill="var(--sand)"
+      />
+      <path d="M90 320V226h194V122" stroke="var(--charcoal)" strokeWidth="12" strokeLinejoin="round" fill="none" />
+      <image href={pin.src} x="211" y="-9" width="146" height="146" />
+      <svg x="118" y="134" width="108" height="91" viewBox={RIDER_BOX}>
         <use href="#rider-art" />
       </svg>
-      {/* home pin */}
-      <path d="M356 178c-19 0-32 14-32 31 0 22 32 49 32 49s32-27 32-49c0-17-13-31-32-31Z" fill={C.pepper} />
-      <path d="m356 192 15 13h-4v14h-22v-14h-4z" fill={C.cream} />
     </svg>
   );
 }
 
-function FoodBag() {
-  return (
-    <g>
-      <path d="M22 24V8h40v16" stroke={C.charcoal} strokeWidth="6" fill="none" />
-      <path d="M0 22h84l-6 82H6z" fill={C.plantain} />
-      <path d="M0 22h84l-1 14H1z" fill={C.amber} />
-      <path d="M30 78c18 4 30-6 30-24 6 24-10 40-30 24Z" fill={C.pepper} />
-      <path d="M58 56c0-6 3-9 8-10" stroke={C.leaf} strokeWidth="5" fill="none" />
-    </g>
-  );
-}
-
-/** Stop 3: the door opens on a warm hallway, food on the mat. */
-export function OpenDoorScene({ className = "" }: { className?: string }) {
+/** Stop 3: the door is open and the bag is on the step. */
+export function DoorScene({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 320" className={className} aria-hidden>
-      <path d="M0 0h400v320H0z" fill={C.plantain} />
-      <path d="M0 268h400v52H0z" fill={C.charcoal} />
-      <path d="M116 28h168v240H116z" fill={C.cream} />
-      <path d="M130 42h140v226H130z" fill="#5a2415" />
-      <path d="M130 268 176 214h94v54z" fill={C.amber} />
-      {/* door leaf, swung open */}
-      <path d="M130 42 60 66v226l70-24z" fill={C.pepper} />
-      <path d="m118 66-46 16v78l46-12zM118 170l-46 12v78l46-14z" fill={C.deep} />
-      <circle cx="74" cy="172" r="6" fill={C.plantain} />
-      {/* hand reaching out */}
-      <path d="M270 128h-46l-24 26" stroke={C.cream} strokeWidth="28" fill="none" />
-      <path d="M212 142 190 164" stroke={C.skin} strokeWidth="24" strokeLinecap="round" />
-      <g transform="translate(146 164)">
-        <FoodBag />
-      </g>
-      <path d="M306 226h44v42h-44z" fill={C.deep} />
-      <path d="M328 228c-28-14-34-46-22-70 18 14 24 38 22 70Zm0 0c-4-34 8-62 34-74 8 32-6 58-34 74Z" fill={C.leaf} />
+      <path d="M0 0h400v320H0z" fill="var(--charcoal)" />
+      <path d="M96 28h208v250H96z" fill="var(--plantain)" />
+      <path d="M96 28 40 52v250l56-24z" fill="var(--cream)" />
+      <circle cx="54" cy="172" r="6" fill="var(--charcoal)" />
+      <image href={bag.src} x="87" y="68" width="230" height="230" />
     </svg>
   );
 }
 
-/** The end of the route. The rider parks on the left of this drawing. */
+/** The end of the route. The rider parks on the left of this house. */
 export function DoorstepScene({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 230" className={className} aria-hidden>
-      <path d="M0 222h400v8H0z" fill={C.charcoal} />
-      <path d="M196 38h178v184H196z" fill={C.cream} />
-      <path d="M182 18h206v24H182z" fill={C.charcoal} />
-      <path d="M196 42h178v18H196z" fill={C.plantain} />
-      <path d="M240 78h86v132h-86z" fill={C.charcoal} />
-      <path d="M248 86h70v124h-70z" fill={C.plantain} />
-      <path d="M258 96h50v38h-50zM258 146h50v52h-50z" fill={C.amber} />
-      <circle cx="254" cy="142" r="5" fill={C.charcoal} />
-      <path d="M222 210h122v12H222z" fill="#d9c6b6" />
-      <path d="M208 104h18v30h-18zM340 104h18v30h-18z" fill={C.charcoal} />
-      <path d="M212 109h10v14h-10zM344 109h10v14h-10z" fill={C.plantain} />
+      <g transform="translate(14 0)">
+        <path d="M200 44h164v74H200z" fill="var(--cream)" />
+        <path d="M190 18h184a4 4 0 0 1 4 4v22H186V22a4 4 0 0 1 4-4z" fill="var(--charcoal)" />
+        <path d="M218 74h30a4 4 0 0 1 4 4v40h-38V78a4 4 0 0 1 4-4z" fill="var(--charcoal)" />
+        <path d="M280 74h56a4 4 0 0 1 4 4v40h-64V78a4 4 0 0 1 4-4z" fill="var(--pepper)" />
+      </g>
+      <path d="M200 126h164v98H200z" fill="var(--cream)" />
+      <path d="M214 126h38v14a4 4 0 0 1-4 4h-30a4 4 0 0 1-4-4z" fill="var(--charcoal)" />
+      <path d="M276 126h64v98h-64z" fill="var(--pepper)" />
+      <circle cx="288" cy="160" r="5" fill="var(--plantain)" />
     </svg>
   );
 }

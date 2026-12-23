@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
-/* Brand colours. Swap these for the final palette. */
+/* Chop Runz Brand Guidelines 1.0, sections 3.1 and 3.2. */
 :root {
   --pepper: #c8371b;
-  --pepper-deep: #a32a13;
+  --pepper-deep: #b62f15; /* tone on tone, hover */
   --plantain: #ffb627;
-  --plantain-deep: #f29f05;
+  --plantain-deep: #f7a916; /* tone on tone */
   --cream: #fff8f2;
   --charcoal: #1c1512;
   --white: #ffffff;
+  /* Status colours: form messages only, always with a word or icon. */
   --success: #1b7a43;
   --error: #b3261e;
-  --sand: #f6e7d9;
-  --muted: #5f524b;
-  --line: #8a7c74;
+  --sand: #f7e9dd;
+  --muted: #6b5f58;
+  --line: #d9ccc2; /* rules and card edges */
+  --control: #8a7b72; /* field edges, 3:1 or better on white */
   --focus: var(--charcoal);
 }
 
@@ -48,9 +50,17 @@ h1,
 h2,
 h3 {
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
   text-wrap: balance;
+}
+h1 {
+  line-height: 1.04;
+}
+.card-title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
 @layer base {
@@ -62,6 +72,9 @@ h3 {
 
 .on-dark {
   --focus: var(--plantain);
+}
+.on-red {
+  --focus: var(--white);
 }
 .on-light {
   --focus: var(--charcoal);
@@ -76,8 +89,8 @@ h3 {
   justify-content: center;
   gap: 0.6rem;
   padding: 0.75rem 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  border-radius: 10px;
+  font-weight: 600;
   cursor: pointer;
   transition: transform 120ms ease-out;
 }
@@ -92,7 +105,7 @@ h3 {
   background: var(--pepper-deep);
 }
 .btn-outline {
-  border: 2px solid var(--charcoal);
+  border: 1px solid var(--control);
   background: var(--white);
 }
 .btn-outline:hover {
@@ -102,11 +115,11 @@ h3 {
 .field {
   width: 100%;
   min-height: 50px;
-  border: 2px solid var(--line);
+  border: 1px solid var(--control);
+  border-radius: 10px;
   background: var(--white);
   padding: 0.6rem 0.8rem;
   font-size: 1rem; /* 16px stops iOS zooming in on focus */
-  font-weight: 500;
 }
 .field:hover {
   border-color: var(--charcoal);
@@ -124,12 +137,13 @@ h3 {
   min-height: 52px;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--line);
+  border: 1px solid var(--control);
+  border-radius: 10px;
   background: var(--white);
   padding: 0.5rem 0.25rem;
   text-align: center;
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   cursor: pointer;
   transition: transform 120ms ease-out;
@@ -143,6 +157,7 @@ h3 {
 .choice:has(input:checked) {
   border-color: var(--charcoal);
   background: var(--plantain);
+  box-shadow: inset 0 0 0 1px var(--charcoal);
 }
 .choice:has(input:focus-visible) {
   outline: 3px solid var(--focus);
@@ -171,10 +186,7 @@ h3 {
 @media (hover: hover) and (min-width: 1024px) {
   .role-block:hover {
     z-index: 1;
-    transform: rotate(-0.8deg) scale(1.015);
-  }
-  .role-block:nth-child(2):hover {
-    transform: rotate(0.8deg) scale(1.015);
+    transform: translateX(-14px);
   }
   .role-block:hover .role-arrow {
     transform: translateX(10px);
@@ -241,7 +253,7 @@ h3 {
   top: 0;
   left: 0;
   width: 60px;
-  height: 54px;
+  height: 50px;
   margin: -50px 0 0 -30px;
   transform-origin: 50% 92%;
   opacity: 0;
@@ -249,16 +261,20 @@ h3 {
 @media (min-width: 1024px) {
   .run-rider {
     width: 96px;
-    height: 86px;
+    height: 80px;
     margin: -80px 0 0 -48px;
   }
 }
 
-/* Keeps the box lettering readable when the rider turns to face left. */
-.box-text {
+/* Keeps the mark on the box the right way round when the rider turns to face left. */
+.box-mark {
   transform: scaleX(var(--facing, 1));
   transform-box: fill-box;
   transform-origin: center;
+}
+
+.run-rider.is-home {
+  --rider-kit: var(--white);
 }
 
 /* Stops hide only once the animation script is running. */

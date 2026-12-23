@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { MiniRider } from "./illustrations";
+import { Rider } from "./illustrations";
 
 /**
  * THE RUN: one delivery route down the whole page.
@@ -23,6 +23,8 @@ type Sample = { len: number; x: number; y: number; v: number };
 type Route = {
   total: number;
   samples: Sample[];
+  /** Where the last section starts; its artwork needs the white delivery box. */
+  home: number;
   stops: { el: Element; near: number; reached: number }[];
 };
 
@@ -95,9 +97,11 @@ export function TheRun() {
       }
 
       const top = main.getBoundingClientRect().top;
+      const lengthAt = (y: number) => samples.find((s) => s.y >= y)?.len ?? total;
+      const last = main.querySelector("[data-route-end]")?.closest("section");
+      const home = last ? lengthAt(last.getBoundingClientRect().top - top) : total;
       const stops = [...main.querySelectorAll("[data-stop]")].map((el) => {
         const marker = (el.querySelector("[data-marker]") ?? el).getBoundingClientRect();
-        const lengthAt = (y: number) => samples.find((s) => s.y >= y)?.len ?? total;
         return {
           el,
           near: lengthAt(el.getBoundingClientRect().top - top - 120),
@@ -105,7 +109,7 @@ export function TheRun() {
         };
       });
       drawn.forEach((p) => (p.style.strokeDasharray = `${total} ${total}`));
-      route = { total, samples, stops };
+      route = { total, samples, home, stops };
     };
 
     let facing = 1;
@@ -126,6 +130,7 @@ export function TheRun() {
       drawn.forEach((p) => (p.style.strokeDashoffset = String(total - len)));
       rider.style.transform = `translate3d(${a.x + dx * t}px, ${a.y + dy * t}px, 0) rotate(${tilt}deg) scaleX(${facing})`;
       rider.style.setProperty("--facing", String(facing));
+      rider.classList.toggle("is-home", len >= route.home);
       rider.style.opacity = len > 4 ? "1" : "0";
       stops.forEach(({ el, near, reached }) => {
         el.classList.toggle("is-near", len >= near);
@@ -255,12 +260,12 @@ export function TheRun() {
     // The road sits under the content, the rider rides over it.
     <div ref={layerRef} aria-hidden>
       <svg ref={svgRef} className="pointer-events-none absolute inset-0 z-[1] size-full" fill="none">
-        <path stroke="var(--line)" strokeWidth="3" strokeDasharray="4 12" />
+        <path stroke="var(--control)" strokeWidth="3" strokeDasharray="4 12" />
         <path data-drawn="" stroke="var(--charcoal)" strokeWidth="14" strokeDasharray="0 99999" />
         <path data-drawn="" stroke="var(--plantain)" strokeWidth="6" strokeDasharray="0 99999" />
       </svg>
       <div ref={riderRef} className="run-rider pointer-events-none z-[3]">
-        <MiniRider />
+        <Rider />
       </div>
     </div>
   );

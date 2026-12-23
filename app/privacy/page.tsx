@@ -11,18 +11,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const h2 = "mt-10 text-2xl";
-const p = "mt-3 text-lg leading-relaxed";
+const h2 = "card-title mt-10 text-2xl";
+const p = "mt-3 text-lg leading-normal";
 
 export default function Privacy() {
   const email = site.contactEmail ?? <Placeholder>Add contact email</Placeholder>;
   return (
     <>
       <main className="mx-auto max-w-2xl px-4 pb-20 pt-4 sm:px-8">
-        <Link href="/" className="inline-flex min-h-12 items-center text-pepper" aria-label="Chop Runz home">
+        <Link href="/" className="inline-flex min-h-12 items-center" aria-label="Chop Runz home">
           <Logo />
         </Link>
-        <h1 className="mt-8 text-5xl sm:text-6xl">Waitlist privacy</h1>
+        <h1 className="mt-8 text-[2.5rem] sm:text-[3.5rem]">Waitlist privacy</h1>
         <p className={p}>
           <Placeholder>Draft. Have this page reviewed before launch</Placeholder>
         </p>

@@ -19,8 +19,9 @@ domain, because WhatsApp and Instagram previews use it. Redeploy after changing 
 | What | Where |
 | --- | --- |
 | Social links, contact email, business name | `lib/site.ts` (a `null` shows a visible placeholder) |
-| Brand colours | top of `app/globals.css` (also update `app/icon.svg` and the PNG images) |
-| Logo | `components/logo.tsx` |
+| Brand colours and type | top of `app/globals.css`, from Brand Guidelines 1.0 |
+| Supplied logo and artwork | `assets/brand/`, shown through `components/logo.tsx` and `components/illustrations.tsx` |
+| Browser icons and share image | `app/icon.svg`, `app/apple-icon.png`, `app/favicon.ico`, `app/opengraph-image.png` |
 | Route animation | `components/the-run.tsx` |
 | Form rules | `lib/waitlist-schema.ts` |
 | Saving and rate limit | `app/api/waitlist/route.ts` |

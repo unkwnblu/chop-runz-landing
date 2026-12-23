@@ -10,10 +10,10 @@ export function SiteFooter({ privacyLink }: { privacyLink?: ReactNode }) {
   return (
     <footer className={`on-dark bg-charcoal px-4 py-12 text-cream sm:px-8 lg:px-12 lg:py-16 ${links}`}>
       <div className="grid gap-10 lg:grid-cols-[1fr_auto_auto] lg:gap-20">
-        <Logo className="text-5xl text-plantain lg:text-7xl" />
+        <Logo on="charcoal" className="h-12 self-start lg:h-16" />
         <nav aria-label="Social links">
-          <h2 className="text-lg tracking-tight">Follow</h2>
-          <ul className="mt-2 font-semibold">
+          <h2 className="card-title text-lg">Follow</h2>
+          <ul className="mt-2">
             {site.socials.map(({ label, href }) => (
               <li key={label} className={row}>
                 {href ? (
@@ -28,8 +28,8 @@ export function SiteFooter({ privacyLink }: { privacyLink?: ReactNode }) {
           </ul>
         </nav>
         <div>
-          <h2 className="text-lg tracking-tight">Contact</h2>
-          <div className="mt-2 font-semibold">
+          <h2 className="card-title text-lg">Contact</h2>
+          <div className="mt-2">
             <div className={row}>
               {site.contactEmail ? (
                 <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
@@ -41,7 +41,7 @@ export function SiteFooter({ privacyLink }: { privacyLink?: ReactNode }) {
           </div>
         </div>
       </div>
-      <p className="mt-10 flex flex-wrap items-center gap-x-1.5 border-t-2 border-cream/25 pt-4 font-semibold">
+      <p className="mt-10 flex flex-wrap items-center gap-x-1.5 border-t border-cream/25 pt-4">
         Built by{" "}
         <a href="https://bludevs.site" rel="noopener" target="_blank">
           BLU.DEVS

@@ -26,7 +26,7 @@ const FIELD_ORDER = ["role", "firstName", "businessName", "email", "phone", "are
 function ErrorText({ id, children }: { id: string; children?: ReactNode }) {
   if (!children) return null;
   return (
-    <p id={id} className="mt-1.5 flex items-start gap-1.5 text-sm font-semibold text-error">
+    <p id={id} className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-error">
       <AlertIcon className="mt-px size-4.5 shrink-0" />
       <span>{children}</span>
     </p>
@@ -64,9 +64,9 @@ export function WaitlistForm({ placement }: { placement: "hero" | "final" }) {
 
   if (done && hero && !opened) {
     return (
-      <div className="on-light flex min-h-[184px] items-center gap-4 border-2 border-charcoal bg-white p-5">
+      <div className="on-light flex min-h-[184px] items-center gap-4 rounded-2xl border border-line bg-white p-5">
         <Tick />
-        <p className="text-2xl font-extrabold leading-none tracking-tight">You&apos;re on the list</p>
+        <p className="text-2xl font-semibold leading-tight">You&apos;re on the list</p>
       </div>
     );
   }
@@ -95,10 +95,10 @@ export function WaitlistForm({ placement }: { placement: "hero" | "final" }) {
     hint?: string,
   ) => (
     <div>
-      <label htmlFor={id(name)} className="mb-1 flex items-baseline justify-between gap-2 text-sm font-bold">
+      <label htmlFor={id(name)} className="mb-1 flex items-baseline justify-between gap-2 text-sm font-medium">
         {label}
         {hint && (
-          <span id={id(`${name}-hint`)} className="font-medium text-muted">
+          <span id={id(`${name}-hint`)} className="font-normal text-muted">
             {hint}
           </span>
         )}
@@ -128,12 +128,12 @@ export function WaitlistForm({ placement }: { placement: "hero" | "final" }) {
         void send();
       }}
       aria-label={hero ? "Join the waitlist" : "Join the waitlist, end of page"}
-      className={`on-light relative bg-white p-4 text-charcoal sm:p-6 ${hero ? "border-2 border-charcoal" : ""}`}
+      className={`on-light relative rounded-2xl bg-white p-4 text-charcoal sm:p-6 ${hero ? "border border-line" : ""}`}
     >
-      {!hero && <h3 className="mb-5 text-3xl">Join the waitlist</h3>}
+      {!hero && <h3 className="card-title mb-4 text-2xl">Join the waitlist</h3>}
 
       <fieldset aria-describedby={describe("role")}>
-        <legend className="mb-2 text-base font-extrabold tracking-tight">I want to...</legend>
+        <legend className="mb-2 text-base font-semibold">I want to...</legend>
         <div className="grid grid-cols-3 gap-2">
           {ROLES.map((role, i) => (
             <label key={role} className="choice">
@@ -159,7 +159,7 @@ export function WaitlistForm({ placement }: { placement: "hero" | "final" }) {
 
       {values.role && (opened || !hero) && (
         <fieldset className="mt-5 grid gap-4">
-          <legend className="mb-3 text-base font-extrabold tracking-tight">Your details</legend>
+          <legend className="mb-3 text-base font-semibold">Your details</legend>
           {textField("firstName", "First name", { type: "text", autoComplete: "given-name", maxLength: 60 })}
           {values.role === "vendor" &&
             textField("businessName", "Business name", {
@@ -185,7 +185,7 @@ export function WaitlistForm({ placement }: { placement: "hero" | "final" }) {
 
           {values.role === "rider" && (
             <fieldset aria-describedby={describe("vehicle")}>
-              <legend className="mb-1 text-sm font-bold">Vehicle</legend>
+              <legend className="mb-1 text-sm font-medium">Vehicle</legend>
               <div className="grid grid-cols-3 gap-2">
                 {VEHICLES.map((vehicle, i) => (
                   <label key={vehicle} className="choice">
@@ -207,11 +207,11 @@ export function WaitlistForm({ placement }: { placement: "hero" | "final" }) {
           )}
 
           <div>
-            <label className="flex min-h-12 cursor-pointer items-center gap-3 text-[0.9375rem] font-semibold leading-snug">
+            <label className="flex min-h-12 cursor-pointer items-center gap-3 text-base leading-snug">
               <input
                 type="checkbox"
                 data-field="consent"
-                className="size-6 shrink-0 accent-charcoal"
+                className="size-6 shrink-0 accent-pepper"
                 checked={values.consent}
                 onChange={(e) => setValue("consent", e.target.checked)}
                 aria-invalid={errors.consent ? true : undefined}
@@ -233,7 +233,7 @@ export function WaitlistForm({ placement }: { placement: "hero" | "final" }) {
 
       <div aria-live="polite">
         {problem && (
-          <p className="mt-4 flex items-start gap-2 border-2 border-error p-3 text-sm font-semibold text-error">
+          <p className="mt-4 flex items-start gap-2 rounded-[10px] border border-error p-3 text-sm font-medium text-error">
             <AlertIcon className="mt-px size-5 shrink-0" />
             <span>{problem}</span>
           </p>
