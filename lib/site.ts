@@ -8,7 +8,7 @@ export const site = {
   description:
     "Chop Runz is bringing your favourite restaurants and stores to your door. Join the waitlist and be first to order.",
   contactEmail: null as string | null,
-  /** Registered business name, shown on the privacy page. */
+  /** Registered business name, shown in the footer and on the privacy page. */
   legalName: null as string | null,
   socials: [
     { label: "Instagram", href: null as string | null },

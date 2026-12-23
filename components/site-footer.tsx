@@ -10,7 +10,12 @@ export function SiteFooter({ privacyLink }: { privacyLink?: ReactNode }) {
   return (
     <footer className={`on-dark bg-charcoal px-4 py-12 text-cream sm:px-8 lg:px-12 lg:py-16 ${links}`}>
       <div className="grid gap-10 lg:grid-cols-[1fr_auto_auto] lg:gap-20">
-        <Logo on="charcoal" className="h-12 self-start lg:h-16" />
+        <div>
+          <Logo on="charcoal" className="h-12 lg:h-16" />
+          <p className="mt-6 max-w-[36ch] leading-normal">
+            A Nigerian food delivery platform for customers, vendors and riders.
+          </p>
+        </div>
         <nav aria-label="Social links">
           <h2 className="card-title text-lg">Follow</h2>
           <ul className="mt-2">
@@ -41,11 +46,8 @@ export function SiteFooter({ privacyLink }: { privacyLink?: ReactNode }) {
           </div>
         </div>
       </div>
-      <p className="mt-10 flex flex-wrap items-center gap-x-1.5 border-t border-cream/25 pt-4">
-        Built by{" "}
-        <a href="https://bludevs.site" rel="noopener" target="_blank">
-          BLU.DEVS
-        </a>
+      <p className="mt-10 border-t border-cream/25 pt-6 text-sm">
+        © 2026 {site.legalName ?? <Placeholder>Add registered business name</Placeholder>}. All rights reserved.
       </p>
     </footer>
   );
